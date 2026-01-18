@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Adventure!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated Background Layer -->
+    <div class="background-animations">
+        <div class="floating-item book">📖</div>
+        <div class="floating-item pencil">✏️</div>
+        <div class="floating-item star">⭐</div>
+        <div class="floating-item cloud">☁️</div>
+        <div class="floating-item book delay-1">📖</div>
+        <div class="floating-item pencil delay-2">✏️</div>
+    </div>
+
+    <div class="app-container">
+
+        <!-- Background Music -->
+        <audio id="bgm" loop>
+            <source src="bgm.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Main Menu -->
+        <section id="main-menu" class="screen active">
+            <h1 class="logo">English<br>Adventure!</h1>
+
+            <div class="menu-buttons">
+                <button class="menu-btn btn-reading" onclick="showScreen('reading-menu')">
+                    <span class="icon">⏱️</span>
+                    <span class="text">Reading Time</span>
+                </button>
+
+                <button class="menu-btn btn-grammar" onclick="showScreen('grammar-menu')">
+                    <span class="icon">🔍</span>
+                    <span class="text">Find The Mistake</span>
+                </button>
+
+                <button class="menu-btn btn-blanks" onclick="showScreen('blanks-menu')">
+                    <span class="icon">🧩</span>
+                    <span class="text">Fill in the Blanks</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Reading Mode Menu (Difficulty Selection) -->
+        <section id="reading-menu" class="screen hidden">
+            <button class="back-btn" onclick="showScreen('main-menu')">⬅️ Back</button>
+            <h2>Select Difficulty</h2>
+            <div class="difficulty-grid">
+                <button class="diff-btn easy" onclick="startReading('easy')">Easy (2 min)</button>
+                <button class="diff-btn mid" onclick="startReading('mid')">Mid (1 min)</button>
+                <button class="diff-btn hard" onclick="startReading('hard')">Hard (30 sec)</button>
+                <button class="diff-btn extreme" onclick="startReading('extreme')">Extreme (15 sec)</button>
+                <button class="diff-btn godly" onclick="startReading('godly')">Godly (10 sec)</button>
+            </div>
+        </section>
+
+        <!-- Reading Game Screen -->
+        <section id="reading-game" class="screen hidden">
+            <div class="game-header">
+                <button class="back-btn" onclick="showScreen('reading-menu')">Stop</button>
+                <div class="timer-display" id="reading-timer">00:00</div>
+            </div>
+            <div class="reading-content-box">
+                <p id="reading-text">Loading story...</p>
+            </div>
+            <button class="action-btn" onclick="finishReading()">Finish Reading!</button>
+        </section>
+
+        <!-- Grammar Mode Menu -->
+        <section id="grammar-menu" class="screen hidden">
+            <button class="back-btn" onclick="showScreen('main-menu')">⬅️ Back</button>
+            <h2>Select Category</h2>
+            <div class="category-grid">
+                <button class="cat-btn" onclick="startGrammar('agreements')">Agreements</button>
+                <button class="cat-btn" onclick="startGrammar('verbs')">Verbs / Tenses</button>
+                <button class="cat-btn random-btn" onclick="startGrammar('random')"
+                    style="grid-column: span 2; background: linear-gradient(45deg, #FF9800, #F44336);">Random Mix
+                    🎲</button>
+            </div>
+        </section>
+
+        <!-- Grammar Game Screen -->
+        <section id="grammar-game" class="screen hidden">
+            <div class="game-header">
+                <button class="back-btn" onclick="showScreen('grammar-menu')">Stop</button>
+                <div class="score-display">Score: <span id="grammar-score">0</span></div>
+            </div>
+            <h2>Find the Mistake!</h2>
+            <div class="question-box">
+                <p id="grammar-sentence">Loading sentence...</p>
+            </div>
+            <div class="options-grid" id="grammar-options">
+                <!-- Options will be injected here -->
+            </div>
+            <div id="grammar-feedback" class="feedback-msg"></div>
+            <button class="action-btn" onclick="nextGrammarLevel()">Next Sentence ➡️</button>
+        </section>
+
+        <!-- Fill in the Blanks Menu (Category Selection) -->
+        <section id="blanks-menu" class="screen hidden">
+            <button class="back-btn" onclick="showScreen('main-menu')">⬅️ Back</button>
+            <h2>Select Category</h2>
+            <div class="category-grid">
+                <button class="cat-btn" onclick="startBlanks('nouns')">Nouns</button>
+                <button class="cat-btn" onclick="startBlanks('pronouns')">Pronouns</button>
+                <button class="cat-btn" onclick="startBlanks('verbs')">Verbs</button>
+                <button class="cat-btn" onclick="startBlanks('adjectives')">Adjectives</button>
+                <button class="cat-btn" onclick="startBlanks('adverbs')">Adverbs</button>
+                <button class="cat-btn" onclick="startBlanks('prepositions')">Prepositions</button>
+                <button class="cat-btn" onclick="startBlanks('conjunctions')">Conjunctions</button>
+                <button class="cat-btn" onclick="startBlanks('interjections')">Interjections</button>
+                <button class="cat-btn random-btn" onclick="startBlanks('random')"
+                    style="grid-column: span 2; background: linear-gradient(45deg, #FF9800, #F44336);">Random Mix
+                    🎲</button>
+            </div>
+        </section>
+
+        <!-- Fill in the Blanks Game Screen -->
+        <section id="blanks-game" class="screen hidden">
+            <div class="game-header">
+                <button class="back-btn" onclick="showScreen('blanks-menu')">Stop</button>
+                <div class="score-display">Score: <span id="blanks-score">0</span></div>
+            </div>
+            <h2>Multi-Choice</h2>
+            <div class="question-box">
+                <p id="blanks-sentence">Loading...</p>
+            </div>
+            <div class="options-grid" id="blanks-options">
+                <!-- Options injected here -->
+            </div>
+            <div id="blanks-feedback" class="feedback-msg"></div>
+            <button class="action-btn" onclick="nextBlanksLevel()">Next ➡️</button>
+        </section>
+
+        <!-- Custom Modal Overlay -->
+        <div id="custom-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-emoji">🏆</div>
+                <h2 id="modal-title">Good Job!</h2>
+                <p id="modal-message">You did great!</p>
+                <button class="action-btn" onclick="closeModal()">Awesome!</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
